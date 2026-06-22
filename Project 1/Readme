@@ -1,0 +1,267 @@
+# Custom AI Chatbot with Memory
+
+## Overview
+
+**Custom AI Chatbot with Memory** is a Python-based conversational AI application that uses a frontier large language model through the official OpenAI SDK.
+The chatbot maintains **live session memory** by storing the conversation history in an in-memory list, allowing it to remember previous user messages and respond with context-aware answers during the same session.
+
+This project demonstrates:
+
+* API integration with a modern LLM
+* session state management
+* conversation history handling
+* prompt/context preservation in chat systems
+
+---
+
+## Project Goal
+
+Build a conversational terminal application that:
+
+* accepts user messages continuously
+* stores previous messages in memory
+* sends the full chat history to the model on each turn
+* generates contextual responses based on the conversation so far
+
+---
+
+## Key Features
+
+* Chat with an AI model in a terminal interface
+* Maintains **conversation memory** during the live session
+* Stores:
+
+  * user messages
+  * assistant responses
+* Uses official OpenAI Python SDK
+* Supports graceful exit with commands like `exit`, `quit`, or `bye`
+* Easy to extend into a web app or GUI version later
+
+---
+
+## Technologies Used
+
+* **Python 3**
+* **OpenAI Python SDK**
+* **python-dotenv**
+* **Environment Variables (.env)**
+
+---
+
+## Folder Structure
+
+```bash
+chatbot_with_memory/
+│── main.py
+│── requirements.txt
+│── .env
+│── README.md
+```
+
+---
+
+## Installation
+
+### 1. Clone or create the project folder
+
+```bash
+mkdir chatbot_with_memory
+cd chatbot_with_memory
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Add dependencies in `requirements.txt`
+
+```txt
+openai
+python-dotenv
+```
+
+### 4. Create a `.env` file
+
+```env
+OPENAI_API_KEY=your_api_key_here
+```
+
+---
+
+## How to Run
+
+Run the chatbot using:
+
+```bash
+python main.py
+```
+
+---
+
+## Working Principle
+
+### 1. Load API Key
+
+The program loads the OpenAI API key from the `.env` file using `python-dotenv`.
+
+### 2. Initialize the OpenAI Client
+
+The OpenAI client is created using the official SDK.
+
+### 3. Create an In-Memory Conversation History
+
+A Python list is used to store the conversation:
+
+```python
+conversation_history = [
+    {
+        "role": "system",
+        "content": "You are a helpful, friendly, and intelligent AI chatbot."
+    }
+]
+```
+
+### 4. Append User Input
+
+Whenever the user types a message, it is appended to the list:
+
+```python
+conversation_history.append({
+    "role": "user",
+    "content": user_input
+})
+```
+
+### 5. Send Full History to the Model
+
+The chatbot sends the entire `conversation_history` list to the LLM, preserving context.
+
+### 6. Append Model Response
+
+The assistant’s reply is also stored in the same list:
+
+```python
+conversation_history.append({
+    "role": "assistant",
+    "content": assistant_reply
+})
+```
+
+This enables the chatbot to remember earlier parts of the conversation within the current session.
+
+---
+
+## Sample Code Snippet
+
+```python
+conversation_history.append({
+    "role": "user",
+    "content": user_input
+})
+
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=conversation_history,
+    temperature=0.7
+)
+
+assistant_reply = response.choices[0].message.content
+
+conversation_history.append({
+    "role": "assistant",
+    "content": assistant_reply
+})
+```
+
+---
+
+## Example Run
+
+### Input
+
+```bash
+You: Hi, my name is Mohit
+Bot: Hi Mohit! Nice to meet you.
+
+You: What is my name?
+Bot: Your name is Mohit.
+```
+
+### Explanation
+
+The chatbot remembers the name because the previous user message is already stored in the conversation history and passed back to the model.
+
+---
+
+## Expected Output
+
+* The chatbot should respond conversationally.
+* It should remember recent information shared by the user during the current session.
+* It should maintain context across multiple turns.
+
+---
+
+## Project Requirements Covered
+
+### Requirement 1: Connect to a frontier LLM using an official SDK API key
+
+Implemented using the OpenAI Python SDK and `.env` configuration.
+
+### Requirement 2: Maintain an active in-memory list/array for conversation history
+
+Implemented using a Python list named `conversation_history`.
+
+### Requirement 3: Append every user input and model response to preserve context
+
+Both user messages and assistant replies are appended to the list after every turn.
+
+---
+
+## Learning Outcomes
+
+This project helps in understanding:
+
+* how chat-based LLM APIs work
+* how context is passed to a model
+* how memory works in a live chat session
+* how to structure role-based messages for AI chat systems
+
+---
+
+## Limitations
+
+* Memory is **temporary** and only lasts for the current run of the program
+* Once the program closes, conversation history is lost
+* No database or file-based persistent memory is used
+* No GUI/web interface in the base version
+
+---
+
+## Possible Future Improvements
+
+* Add **persistent memory** using a text file or database
+* Build a **Streamlit web interface**
+* Add commands like:
+
+  * `/clear`
+  * `/history`
+  * `/save`
+* Add token trimming for very long conversations
+* Support multiple chatbot personalities
+* Add timestamped chat logs
+
+---
+
+## Conclusion
+
+This project successfully demonstrates how to build a **memory-enabled AI chatbot** using Python and the OpenAI SDK.
+By maintaining a structured conversation history and sending it back to the model on each request, the chatbot is able to preserve context and deliver more natural, intelligent, and personalized responses during a live session.
+
+---
+
+## Author
+
+**Mohit Prajapati**
+Project: **Custom AI Chatbot with Memory**

@@ -1,0 +1,291 @@
+# Multimodal Image Generation Studio
+
+## Overview
+
+**Multimodal Image Generation Studio** is a Python-based AI application that converts natural language text prompts into digital artwork using an image generation model.
+The application accepts a descriptive prompt from the user, sends it to an image generation API, receives generated image output, and then saves/displays the result.
+
+This project demonstrates:
+
+* text-to-image generation
+* image API integration
+* parameterized image generation
+* handling of image URLs or binary/base64 image data
+* saving and displaying generated visual outputs
+
+---
+
+## Project Goal
+
+Build an application that:
+
+* accepts a natural language image prompt
+* generates one or more images using an image generation model
+* allows the user to control generation settings such as resolution and count
+* downloads or decodes the returned image data
+* saves and displays the generated image cleanly
+
+---
+
+## Key Features
+
+* Generate artwork from text prompts
+* Use an official image generation API
+* Support configurable:
+
+  * image resolution / size
+  * generation count
+* Save generated images locally
+* Display generated images to the user
+* Can be extended into a visual AI art studio
+
+---
+
+## Technologies Used
+
+* **Python 3**
+* **OpenAI Python SDK**
+* **python-dotenv**
+* **requests**
+* **Pillow (PIL)**
+
+---
+
+## Folder Structure
+
+```bash
+image_generation_studio/
+│── main.py
+│── requirements.txt
+│── .env
+│── generated_images/
+│── README.md
+```
+
+---
+
+## Installation
+
+### 1. Create project folder
+
+```bash
+mkdir image_generation_studio
+cd image_generation_studio
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Add dependencies in `requirements.txt`
+
+```txt
+openai
+python-dotenv
+requests
+Pillow
+```
+
+### 4. Create `.env`
+
+```env
+OPENAI_API_KEY=your_api_key_here
+```
+
+---
+
+## How to Run
+
+Run the project using:
+
+```bash
+python main.py
+```
+
+---
+
+## Input Parameters
+
+The application asks the user for:
+
+* **Image Prompt**
+* **Image Size / Resolution**
+* **Number of Images to Generate**
+
+Example:
+
+```bash
+Prompt: A futuristic city at sunset with flying cars and neon lights
+Size: 1024x1024
+Count: 1
+```
+
+---
+
+## Working Principle
+
+### 1. Accept User Prompt
+
+The user enters a natural language description of the desired image.
+
+### 2. Send Prompt to Image Generation API
+
+The application sends the prompt to the model using the OpenAI SDK.
+
+Example:
+
+```python
+response = client.images.generate(
+    model="gpt-image-1",
+    prompt=prompt,
+    size=size,
+    n=n
+)
+```
+
+### 3. Receive Image Output
+
+Depending on the API response format, the image may be returned as:
+
+* a direct **URL**
+* **base64-encoded image data**
+
+### 4. Save the Image
+
+The program handles both URL-based and base64-based image outputs and saves them locally as image files.
+
+### 5. Display the Image
+
+The saved image is opened and displayed using the Pillow library.
+
+---
+
+## Image Output Handling
+
+### URL-Based Flow
+
+If the API returns a URL:
+
+* send an HTTP request using `requests.get()`
+* download the binary image data
+* save it as `.png`
+
+### Base64-Based Flow
+
+If the API returns base64 data:
+
+* decode it using Python’s `base64` module
+* write the binary output to a local file
+
+This makes the application robust and compatible with different image response formats.
+
+---
+
+## Example Run
+
+### Input
+
+```bash
+Enter image prompt: A majestic lion wearing golden armor in a fantasy battlefield
+Enter image size: 1024x1024
+Enter number of images: 1
+```
+
+### Output
+
+```bash
+Image 1 saved successfully: generated_images/generated_image_1.png
+```
+
+The generated image is then displayed to the user.
+
+---
+
+## Project Requirements Covered
+
+### Requirement 1: Integrate an image generation API
+
+Implemented using the OpenAI image generation endpoint.
+
+### Requirement 2: Set up parameter payloads for image resolution and generation count
+
+Implemented through user-defined `size` and `n` parameters.
+
+### Requirement 3: Download resulting binary image data or URL and display it
+
+Implemented by supporting both:
+
+* URL download flow
+* base64 decoding flow
+
+### Requirement 4: Cleanly display generated output
+
+Implemented using the Pillow image display functionality.
+
+---
+
+## Why This Project Is Useful
+
+This project demonstrates a real multimodal AI workflow where text is transformed into visuals.
+It is a strong example of how generative AI can be applied to:
+
+* digital art
+* marketing creatives
+* concept visualization
+* design ideation
+* game/film moodboards
+
+---
+
+## Learning Outcomes
+
+This project helps in understanding:
+
+* how image generation APIs work
+* how to structure text-to-image prompts
+* how to manage image response payloads
+* how to download, decode, and save binary outputs
+* how to control generation parameters for visual results
+
+---
+
+## Limitations
+
+* Output quality depends heavily on prompt quality
+* The base version does not include advanced prompt presets
+* No gallery UI or browser-based preview in the terminal version
+* No image editing workflow in the basic project
+
+---
+
+## Possible Future Improvements
+
+* Build a **Streamlit image generation dashboard**
+* Add style presets:
+
+  * anime
+  * realistic
+  * fantasy
+  * watercolor
+  * cyberpunk
+* Add aspect-ratio presets
+* Add download buttons in a web UI
+* Store prompt history and generated image metadata
+* Add image editing / inpainting support
+* Add prompt enhancement before generation
+
+---
+
+## Conclusion
+
+This project successfully demonstrates how to build a **text-to-image AI application** using Python and an image generation model.
+By taking a natural language prompt, generating images through an API, and handling image output for saving and display, the application provides a practical example of multimodal generative AI in action.
+
+---
+
+## Author
+
+**Mohit Prajapati**
+Project: **Multimodal Image Generation Studio**

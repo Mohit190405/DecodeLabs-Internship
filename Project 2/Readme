@@ -1,0 +1,296 @@
+# Automated Copywriting & Tone Transformer
+
+## Overview
+
+**Automated Copywriting & Tone Transformer** is a Python-based AI application that generates professional marketing content from a raw product description.
+The system accepts user-defined variables such as **Product Name**, **Product Description**, **Target Platform**, and **Tone**, then dynamically compiles these inputs into a prompt template and sends it to a large language model to generate platform-specific copy.
+
+This project demonstrates:
+
+* dynamic prompt template compilation
+* inference parameter tuning
+* AI-based marketing content generation
+* platform-aware and tone-aware copywriting
+
+---
+
+## Project Goal
+
+Build an AI-powered application that:
+
+* accepts raw product details from the user
+* tailors the content for a selected platform such as:
+
+  * LinkedIn
+  * Instagram
+  * Email
+* applies a selected tone such as:
+
+  * Professional
+  * Casual
+  * Friendly
+  * Luxury
+  * Persuasive
+* generates polished marketing copy automatically
+
+---
+
+## Key Features
+
+* Takes product-related user input
+* Supports multiple content platforms
+* Supports multiple writing tones
+* Uses dynamic prompt generation
+* Allows creativity control using:
+
+  * **Temperature**
+  * **Top_P**
+* Generates platform-specific promotional content
+* Easy to extend into a marketing content studio
+
+---
+
+## Technologies Used
+
+* **Python 3**
+* **OpenAI Python SDK**
+* **python-dotenv**
+* **Environment Variables (.env)**
+
+---
+
+## Folder Structure
+
+```bash
+copywriting_transformer/
+│── main.py
+│── requirements.txt
+│── .env
+│── README.md
+```
+
+---
+
+## Installation
+
+### 1. Create project folder
+
+```bash
+mkdir copywriting_transformer
+cd copywriting_transformer
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Add dependencies in `requirements.txt`
+
+```txt
+openai
+python-dotenv
+```
+
+### 4. Create `.env`
+
+```env
+OPENAI_API_KEY=your_api_key_here
+```
+
+---
+
+## How to Run
+
+Run the project using:
+
+```bash
+python main.py
+```
+
+---
+
+## Input Parameters
+
+The program accepts the following user inputs:
+
+* **Product Name**
+* **Product Description**
+* **Platform**
+
+  * LinkedIn
+  * Instagram
+  * Email
+* **Tone**
+
+  * Professional
+  * Casual
+  * Luxury
+  * Friendly
+  * Persuasive
+* **Temperature**
+* **Top_P**
+
+---
+
+## Working Principle
+
+### 1. Take User Inputs
+
+The application collects product details, platform type, tone, and model generation parameters.
+
+### 2. Build a Dynamic Prompt
+
+A function dynamically creates a custom prompt by injecting user variables into a template.
+
+Example structure:
+
+```python
+prompt = f"""
+Product Name: {product_name}
+Product Description: {product_description}
+Target Platform: {platform}
+Desired Tone: {tone}
+"""
+```
+
+### 3. Add Platform-Specific Instructions
+
+The project changes writing style depending on the selected platform:
+
+* **LinkedIn** → professional and business-focused
+* **Instagram** → short, catchy, hashtag-friendly
+* **Email** → structured email copy with CTA
+
+### 4. Add Tone Instructions
+
+The prompt also changes the language style depending on the selected tone.
+
+### 5. Send Prompt to the LLM
+
+The compiled prompt is sent to the OpenAI model using the official SDK.
+
+### 6. Display Final Marketing Copy
+
+The model returns generated marketing content tailored to the selected platform and tone.
+
+---
+
+## Sample Prompt Strategy
+
+The prompt can contain instructions like:
+
+* Write a professional LinkedIn post
+* Keep it polished and persuasive
+* Highlight product benefits
+* Use a friendly tone
+* End with a CTA
+
+This makes the output more structured and targeted.
+
+---
+
+## Example Run
+
+### Input
+
+```bash
+Product Name: GlowSkin Vitamin C Serum
+Product Description: A lightweight serum enriched with Vitamin C that brightens skin, reduces dark spots, and gives a natural glow.
+Platform: Instagram
+Tone: Friendly
+Temperature: 0.8
+Top_P: 0.9
+```
+
+### Possible Output
+
+```txt
+✨ Meet your new skincare favorite — GlowSkin Vitamin C Serum!  
+Brighten your skin, reduce dark spots, and unlock that natural glow with a lightweight formula made to refresh your routine 💛
+
+Healthy-looking skin starts with the right glow boost 🌟  
+#GlowSkin #VitaminC #SkincareRoutine #RadiantSkin
+```
+
+---
+
+## Project Requirements Covered
+
+### Requirement 1: Build a Python script that takes Product Name, Platform, and Tone
+
+Implemented through user input fields in the main application.
+
+### Requirement 2: Inject variables into a dynamic string template
+
+Implemented through a prompt-building function that inserts product and platform details into a structured template.
+
+### Requirement 3: Handle Temperature and Top_P
+
+Implemented as user-controlled inference parameters in the API request.
+
+### Requirement 4: Generate professional marketing copy
+
+Implemented using an LLM through the official OpenAI SDK.
+
+---
+
+## Why This Project Matters
+
+Marketing copy changes depending on where it will be published.
+A LinkedIn post should not sound like an Instagram caption, and a luxury product should not be marketed with the same tone as a casual consumer product.
+This project solves that problem by combining:
+
+* prompt engineering
+* platform-aware formatting
+* tone adaptation
+* controlled text generation
+
+---
+
+## Learning Outcomes
+
+This project helps in understanding:
+
+* prompt engineering for business use cases
+* dynamic variable injection into templates
+* how inference parameters affect output creativity
+* platform-specific content generation
+* AI-assisted digital marketing workflows
+
+---
+
+## Limitations
+
+* Output quality depends on prompt quality
+* It does not verify factual claims about products
+* It does not include built-in plagiarism or brand compliance checks
+* It does not store generated content history in the base version
+
+---
+
+## Possible Future Improvements
+
+* Add a **Streamlit web UI**
+* Generate copy for **multiple platforms at once**
+* Save generated content to `.txt` or `.docx`
+* Add **brand voice presets**
+* Add **word count controls**
+* Generate **ad copy, headlines, and slogans**
+* Add **A/B copy variations**
+* Integrate image caption generation for product creatives
+
+---
+
+## Conclusion
+
+This project successfully demonstrates how to build an **AI-powered copywriting assistant** that transforms raw product descriptions into polished platform-specific marketing content.
+By combining user-defined variables, dynamic prompt templates, and inference parameter tuning, the application provides a practical example of real-world generative AI use in marketing and content creation.
+
+---
+
+## Author
+
+**Mohit Prajapati**
+Project: **Automated Copywriting & Tone Transformer**

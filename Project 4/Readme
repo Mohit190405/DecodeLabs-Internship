@@ -1,0 +1,340 @@
+# Intelligent Code Reviewer & Explainer
+
+## Overview
+
+**Intelligent Code Reviewer & Explainer** is a Python-based developer utility that analyzes source code using a large language model, identifies potential bugs or code issues, explains the code in plain language, and generates an optimized version of the code.
+The application reads a raw code file as a string, sends it to an AI model with strict formatting instructions, and produces a structured markdown report containing:
+
+1. **Bug Report**
+2. **Plain Language Explanation**
+3. **Optimized Code**
+
+This project demonstrates:
+
+* code-as-context handling
+* structured LLM outputs
+* prompt-driven code review workflows
+* markdown rendering for syntax-highlighted code blocks
+
+---
+
+## Project Goal
+
+Build a developer tool that:
+
+* accepts raw source code from files such as:
+
+  * `.py`
+  * `.js`
+  * `.java`
+* analyzes the code for bugs and risks
+* explains the code in simple language
+* returns an improved or corrected version of the code
+* presents the result in a clean markdown format
+
+---
+
+## Key Features
+
+* Reads code from a file as raw text
+* Detects file language from extension
+* Uses an LLM for code analysis
+* Produces a structured output with separate sections
+* Generates:
+
+  * bug report
+  * beginner-friendly explanation
+  * optimized code
+* Saves the output as a markdown report
+* Uses fenced code blocks for syntax highlighting
+
+---
+
+## Technologies Used
+
+* **Python 3**
+* **OpenAI Python SDK**
+* **python-dotenv**
+* **Markdown-style output generation**
+
+---
+
+## Folder Structure
+
+```bash
+code_reviewer_explainer/
+│── main.py
+│── requirements.txt
+│── .env
+│── sample_buggy_code.py
+│── outputs/
+│── README.md
+```
+
+---
+
+## Installation
+
+### 1. Create project folder
+
+```bash
+mkdir code_reviewer_explainer
+cd code_reviewer_explainer
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Add dependencies in `requirements.txt`
+
+```txt
+openai
+python-dotenv
+markdown
+```
+
+### 4. Create `.env`
+
+```env
+OPENAI_API_KEY=your_api_key_here
+```
+
+---
+
+## How to Run
+
+Run the project using:
+
+```bash
+python main.py
+```
+
+When prompted, enter the path of a code file such as:
+
+```bash
+sample_buggy_code.py
+```
+
+---
+
+## Input
+
+The application accepts a raw code file path from the user.
+Supported file types:
+
+* `.py`
+* `.js`
+* `.java`
+
+The selected file is read as a plain string and passed to the model for analysis.
+
+---
+
+## Working Principle
+
+### 1. Read the Code File
+
+The program reads the file content and stores it as a string.
+
+Example:
+
+```python
+with open(file_path, "r", encoding="utf-8") as f:
+    code_content = f.read()
+```
+
+### 2. Detect the Programming Language
+
+The language is inferred from the file extension:
+
+* `.py` → Python
+* `.js` → JavaScript
+* `.java` → Java
+
+### 3. Build a Structured Prompt
+
+The project creates a prompt that instructs the model to return output in a strict format:
+
+* `# Bug Report`
+* `# Plain Language Explanation`
+* `# Optimized Code`
+
+### 4. Send Code to the LLM
+
+The code content is sent to the model using the official OpenAI SDK.
+
+### 5. Receive Structured Markdown Output
+
+The model returns a markdown report with:
+
+* issue analysis
+* explanation
+* corrected code block
+
+### 6. Save Output to Markdown File
+
+The final output is written to a `.md` file inside the `outputs/` directory.
+
+---
+
+## Structured Output Format
+
+The model is forced to return output in the following format:
+
+````markdown
+# Bug Report
+- ...
+
+# Plain Language Explanation
+- ...
+
+# Optimized Code
+```python
+# improved code
+````
+
+````
+
+This ensures the output remains readable, structured, and suitable for report generation or documentation.
+
+---
+
+## Example Test File
+
+### `sample_buggy_code.py`
+```python
+def divide_numbers(a, b):
+    result = a / b
+    return result
+
+num1 = 10
+num2 = 0
+
+print("Result:", divide_numbers(num1, num2))
+````
+
+---
+
+## Example Output
+
+````markdown
+# Bug Report
+- The program can raise a `ZeroDivisionError` because it attempts to divide by zero.
+- No validation is performed before division.
+- There is no exception handling.
+
+# Plain Language Explanation
+This code defines a function to divide one number by another.
+It then tries to divide 10 by 0 and print the result.
+Since division by zero is invalid, the program crashes.
+
+# Optimized Code
+```python
+def divide_numbers(a, b):
+    if b == 0:
+        return "Error: Division by zero is not allowed."
+    return a / b
+
+num1 = 10
+num2 = 0
+
+print("Result:", divide_numbers(num1, num2))
+```
+````
+
+---
+
+## Project Requirements Covered
+
+### Requirement 1: Ingest a raw code file as a string variable
+
+Implemented by reading `.py`, `.js`, or `.java` files using standard file I/O.
+
+### Requirement 2: Use system formatting instructions for a bug report and optimized code block
+
+Implemented using:
+
+* a structured system prompt
+* a dynamic review prompt with explicit markdown sections
+
+### Requirement 3: Render output with markdown formatting and syntax highlighting
+
+Implemented by forcing fenced code blocks with language tags such as:
+
+* `python`
+* `javascript`
+* `java`
+
+---
+
+## Why This Project Is Valuable
+
+This project simulates a lightweight AI-assisted developer tool.
+It combines:
+
+* source code ingestion
+* prompt-based code review
+* natural language explanation
+* automated code improvement
+
+It is useful for:
+
+* beginner learning
+* quick debugging support
+* code walkthroughs
+* basic code quality analysis
+
+---
+
+## Learning Outcomes
+
+This project helps in understanding:
+
+* how code can be passed to an LLM as context
+* how to enforce structured output formatting
+* how markdown improves readability for technical reports
+* how AI can assist in debugging and code explanation workflows
+
+---
+
+## Limitations
+
+* The model’s bug detection is advisory, not guaranteed
+* It does not run the code or perform static compilation
+* It is not a replacement for formal linters, test suites, or static analyzers
+* Very large files may require truncation or chunking in advanced versions
+
+---
+
+## Possible Future Improvements
+
+* Add **file upload UI using Streamlit**
+* Add **paste code manually** option
+* Support more languages:
+
+  * C++
+  * C#
+  * Go
+  * TypeScript
+* Add **severity labels** for issues
+* Add **complexity improvement suggestions**
+* Add **security vulnerability checks**
+* Add **downloadable markdown or PDF reports**
+* Add side-by-side **original vs optimized code comparison**
+
+---
+
+## Conclusion
+
+This project successfully demonstrates how to build an **AI-powered code review and explanation tool** using Python and a large language model.
+By reading code as raw input, structuring the analysis prompt carefully, and returning markdown-formatted results, the application provides a practical example of code analysis pipelines and developer-focused generative AI tooling.
+
+---
+
+## Author
+
+**Mohit Prajapati**
+Project: **Intelligent Code Reviewer & Explainer**
